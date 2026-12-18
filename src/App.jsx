@@ -690,6 +690,20 @@ function App() {
 
   const maxSalesFileInputRef = React.useRef(null);
 
+  // File mẫu cho "Tải số bán MAX": chỉ 2 cột Mã SP + Số lượng xuất (không có cột tên)
+  const handleDownloadMaxSalesTemplate = () => {
+    const ws = XLSX.utils.aoa_to_sheet([
+      ['Mã SP', 'Số lượng xuất'],
+      ['SP001', 120],
+      ['SP002', 45],
+      ['HB_SP003', 80]
+    ]);
+    ws['!cols'] = [{ wch: 14 }, { wch: 16 }];
+    const wb = XLSX.utils.book_new();
+    XLSX.utils.book_append_sheet(wb, ws, 'So ban MAX');
+    XLSX.writeFile(wb, 'Mau_Tai_So_Ban_MAX.xlsx');
+  };
+
   // Tải số bán MAX: chỉ cập nhật maxSales theo SKU, KHÔNG thêm sản phẩm mới
   const handleMaxSalesUpload = (e) => {
     const file = e.target.files[0];
@@ -1753,6 +1767,7 @@ function App() {
                   <p>Đọc cột Mã SP và cột Số lượng xuất bán hàng, ghi vào Số bán MAX. Không thêm sản phẩm mới, không đổi tồn kho.</p>
                 </div>
                 <div className="action-card-buttons">
+                  <button className="btn btn-outline" onClick={handleDownloadMaxSalesTemplate}>Tải file mẫu</button>
                   <button className="btn btn-primary" style={{ backgroundColor: '#e67e22', borderColor: '#e67e22' }} onClick={() => maxSalesFileInputRef.current && maxSalesFileInputRef.current.click()}>Tải số bán MAX</button>
                   <input type="file" accept=".csv, .xlsx, .xls" style={{ display: 'none' }} ref={maxSalesFileInputRef} onChange={handleMaxSalesUpload} />
                 </div>
